@@ -1,0 +1,11 @@
+-- +goose Up
+
+ALTER TABLE sets ADD COLUMN icon TEXT NOT NULL DEFAULT '';
+ALTER TABLE assistants ADD COLUMN opening TEXT NOT NULL DEFAULT '';
+ALTER TABLE chats ADD COLUMN opening TEXT NOT NULL DEFAULT '';
+
+-- +goose Down
+
+ALTER TABLE chats DROP COLUMN opening;
+ALTER TABLE assistants DROP COLUMN opening;
+ALTER TABLE sets DROP COLUMN icon;

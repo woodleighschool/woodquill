@@ -1,0 +1,153 @@
+min_version = "2026.12.0"
+monorepo_root = true
+
+[tools]
+go = "1.27.5"
+"go:github.com/google/go-licenses/v2" = "v2.0.1"
+"go:golang.org/x/vuln/cmd/govulncheck" = "v1.11.0"
+node = "26.15.1"
+pnpm = "12.30.1"
+golangci-lint = "2.16.0"
+air = "1.68.0"
+lefthook = "2.3.3"
+arbitre = "v3.1.0"
+"github:oxc-project/oxc" = { version = "0.84.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
+"go:github.com/pressly/goose/v3/cmd/goose" = "v3.30.2"
+
+[settings]
+experimental = true
+pin = true
+lockfile = true
+
+[monorepo]
+config_roots = ["web"]
+lockfile = true
+
+[tasks.go-deps]
+run = "go mod download"
+
+[tasks.deps]
+depends = ["go-deps", "//web:deps"]
+
+[tasks.dev]
+depends = ["//web:build"]
+run = { tasks = ["dev-backend", "//web:dev"] }
+
+[tasks.dev-backend]
+run = "air"
+
+[tasks.build]
+depends = ["//web:build"]
+run = { task = "backend" }
+
+[tasks.frontend-check]
+depends = ["generate"]
+run = [
+  '''
+generated_status=$(git status --short --untracked-files=all -- \
+  web/openapi.yaml web/src/lib/api-client test/e2e/adminapi/client.gen.go)
+test -z "$generated_status" || {
+  printf '%s\n' "$generated_status"
+  git diff -- web/openapi.yaml web/src/lib/api-client test/e2e/adminapi/client.gen.go
+  exit 1
+}
+''',
+  { task = "//web:fmt-check" },
+  "pnpm --dir web run lint",
+  "pnpm --dir web run build",
+  { task = "backend" },
+]
+
+[tasks.backend]
+run = "go build -o woodquill ./cmd/woodquill"
+
+[tasks.tidy]
+run = "go mod tidy"
+
+[tasks.tidy-check]
+run = "go mod tidy -diff"
+
+[tasks.vulncheck]
+run = "govulncheck ./..."
+
+[tasks.migration]
+usage = '''
+arg "<name>"
+'''
+run = '''
+goose -dir internal/postgres/migrations create "${usage_name?}" sql
+'''
+
+[tasks."migration:validate"]
+run = "goose -dir internal/postgres/migrations validate"
+
+[tasks.test]
+run = ["go vet ./...", "go test -race -count=1 ./..."]
+
+[tasks.test-postgres]
+run = """
+WOODQUILL_TEST_DATABASE_URL="${WOODQUILL_TEST_DATABASE_URL:-postgres://woodquill:woodquill@127.0.0.1:5432/postgres?sslmode=disable}" \
+  go test -race -count=1 -tags=postgres ./...
+"""
+
+[tasks.test-e2e]
+description = "Requires PostgreSQL"
+run = """
+WOODQUILL_TEST_DATABASE_URL="${WOODQUILL_TEST_DATABASE_URL:-postgres://woodquill:woodquill@127.0.0.1:5432/postgres?sslmode=disable}" \
+  go test -race -count=1 -tags=e2e -v ./test/e2e
+"""
+
+[tasks.test-all]
+run = [{ task = "test-postgres" }, { task = "test-e2e" }]
+
+[tasks.openapi]
+run = "go run ./cmd/woodquill openapi --output web/openapi.yaml"
+
+[tasks.generate]
+run = [
+  { task = "openapi" },
+  { task = "//web:openapi-types" },
+  "go tool oapi-codegen -config test/e2e/adminapi/oapi-codegen.yaml -o test/e2e/adminapi/client.gen.go web/openapi.yaml",
+]
+
+[tasks.go-lint]
+run = "golangci-lint run"
+
+[tasks.go-lint-fix]
+run = "golangci-lint run --fix"
+
+[tasks.lint-fix]
+depends = ["go-lint-fix", "//web:lint-fix"]
+
+[tasks.lint]
+depends = ["go-lint", "//web:lint"]
+
+[tasks.go-format]
+run = "go fmt ./..."
+
+[tasks.go-fmt-check]
+run = '''
+unformatted=$(gofmt -l .) || exit 1
+test -z "$unformatted" || { printf '%s\n' "$unformatted"; exit 1; }
+'''
+
+[tasks.format]
+depends = ["go-format", "//web:format"]
+
+[tasks.fmt-check]
+depends = ["go-fmt-check", "//web:fmt-check"]
+
+[tasks.clean]
+run = "rm -rf woodquill .air build web/dist"
+
+[tasks.container-build]
+run = '''
+docker build \
+  --build-arg GO_VERSION="$(mise config get tools.go)" \
+  --build-arg NODE_VERSION="$(mise config get tools.node)" \
+  --build-arg GO_LICENSES_VERSION="$(mise tool go:github.com/google/go-licenses/v2 --requested)" \
+  -t woodquill:local .
+'''
+
+[hooks]
+postinstall = "lefthook install"

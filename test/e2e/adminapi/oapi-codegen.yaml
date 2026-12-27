@@ -1,0 +1,37 @@
+package: adminapi
+generate:
+  models: true
+  client: true
+output-options:
+  resolve-type-name-collisions: true
+  include-operation-ids:
+    - get-session
+    - create-session
+    - delete-session
+    - list-sets
+    - create-set
+    - get-set
+    - update-set
+    - list-people
+    - set-membership
+    - remove-member
+    - create-upload
+    - create-resource
+    - get-source
+    - draft-assistant
+    - create-assistant
+    - update-assistant
+    - remove-assistant
+    - replace-resource
+    - remove-resource
+    - list-chats
+    - pin-chat
+    - rename-chat
+    - delete-chat
+    - create-chat
+    - get-chat
+    - submit-turn
+    - report-turn
+    - message-filters
+    - search-messages
+    - review-message

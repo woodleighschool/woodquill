@@ -1,0 +1,36 @@
+# Go
+/woodquill
+/.air/
+*.test
+go.work
+go.work.sum
+
+# Node.js
+node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+
+# Python
+__pycache__/
+
+# Local data
+/.local/
+/data/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Local Mise
+.mise.local.toml
+.mise.local.lock
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Generated dependency licenses
+/third_party_licenses/
