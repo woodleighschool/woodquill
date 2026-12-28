@@ -8,7 +8,7 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/jackc/pgx/v5"
-	"github.com/woodleighschool/goodies/auth/v2/authn"
+	"github.com/woodleighschool/goodies/auth/v3/authn"
 
 	"github.com/woodleighschool/woodquill/internal/api"
 )

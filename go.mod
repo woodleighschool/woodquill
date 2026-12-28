@@ -20,6 +20,7 @@ require (
 	github.com/pressly/goose/v3 v3.30.2
 	github.com/spf13/cobra v1.10.2
 	github.com/woodleighschool/goodies/auth/v2 v2.0.0
+	github.com/woodleighschool/goodies/auth/v3 v3.0.0
 	github.com/woodleighschool/goodies/bloby v1.4.5
 	github.com/woodleighschool/goodies/listing v1.0.0
 	github.com/woodleighschool/goodies/logging v1.0.0
