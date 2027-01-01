@@ -16,7 +16,7 @@ require (
 	github.com/jackc/pgx/v5 v5.14.1
 	github.com/ledongthuc/pdf v0.0.0-20261209143936-5d80f2d4399e
 	github.com/oapi-codegen/runtime v1.11.0
-	github.com/openai/openai-go/v4 v4.16.1
+	github.com/openai/openai-go/v4 v4.17.0
 	github.com/pressly/goose/v3 v3.30.2
 	github.com/spf13/cobra v1.10.2
 	github.com/woodleighschool/goodies/auth/v2 v2.0.0

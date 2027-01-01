@@ -209,8 +209,8 @@ github.com/onsi/gomega v1.10.1/go.mod h1:iN09h71vgCQne3DLsj+A5owkum+a2tYe+TOCB1y
 github.com/onsi/gomega v1.17.0/go.mod h1:HnhC7FXeEQY45zxNK3PPoIUhzk/80Xly9PcubAlGdZY=
 github.com/onsi/gomega v1.19.0 h1:4ieX6qQjPP/BfC3mpsAtIGGlxTWPeA3Inl/7DtXw1tw=
 github.com/onsi/gomega v1.19.0/go.mod h1:LY+I3pBVzYsTBU1AnDwOSxaYi9WoWiqgwooUqq9yPro=
-github.com/openai/openai-go/v4 v4.16.1 h1:7Eda6PLOpVs5PTeTAxXvDxRvnCxB5Hp+ADEAui5t56c=
-github.com/openai/openai-go/v4 v4.16.1/go.mod h1:5o5YleDbWHJ9f84nSxO6nt31bvBij/aD1mB0Ust0eTI=
+github.com/openai/openai-go/v4 v4.17.0 h1:D9XATOkiiytIGIqWAtMTuumlEfRbpc4NMT7plD3Gnv0=
+github.com/openai/openai-go/v4 v4.17.0/go.mod h1:5o5YleDbWHJ9f84nSxO6nt31bvBij/aD1mB0Ust0eTI=
 github.com/pb33f/ordered-map/v2 v2.3.1 h1:5319HDO0aw4DA4gzi+zv4FXU9UlSs3xGZ40wcP1nBjY=
 github.com/pb33f/ordered-map/v2 v2.3.1/go.mod h1:qxFQgd0PkVUtOMCkTapqotNgzRhMPL7VvaHKbd1HnmQ=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
