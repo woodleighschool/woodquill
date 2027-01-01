@@ -228,8 +228,8 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       katex:
-        specifier: ^0.19.3
-        version: 0.19.3
+        specifier: ^0.19.6
+        version: 0.19.6
       lucide-react:
         specifier: ^1.97.0
         version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
@@ -3077,8 +3077,8 @@ packages:
     resolution: {integrity: sha512-Eeo8Ys1doU1z+x8AZsPpQu+p/QcZBI5PeOo7QGQdy2x2m0MU/hYagBbGOmXwr5KVbEfVuWv9LpnQWeehogurjg==}
     hasBin: true
 
-  katex@0.19.3:
-    resolution: {integrity: sha512-4iKRB0YN9h4gtFxOWZWS/Xhsn3+H7ltGNOcba6xU+TJVpqPmW3F8ExZtfJHiAZsbXUonadt9JNXRxxf6cvExzA==}
+  katex@0.19.6:
+    resolution: {integrity: sha512-qGzJuAhb7s45cptNaUWwvDN2gPbsYpCcC5TfJDQGtPPCu4JJAAu15ajiBQUGbSODpgu1ZjDDPJoUEVtAONPdCw==}
     hasBin: true
 
   keyv@5.6.0:
@@ -6930,7 +6930,7 @@ snapshots:
     dependencies:
       commander: 8.3.0
 
-  katex@0.19.3:
+  katex@0.19.6:
     dependencies:
       commander: 15.1.0
 
