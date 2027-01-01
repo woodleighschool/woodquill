@@ -14,7 +14,7 @@
     "openapi:types": "openapi-ts"
   },
   "dependencies": {
-    "@assistant-ui/react": "^0.16.0",
+    "@assistant-ui/react": "^0.16.1",
     "@assistant-ui/react-markdown": "^0.14.31",
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/inter": "^6.0.0",
