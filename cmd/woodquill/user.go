@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"github.com/woodleighschool/goodies/auth/v2/authn"
+	"github.com/woodleighschool/goodies/auth/v3/authn"
 	"golang.org/x/term"
 
 	"github.com/woodleighschool/woodquill/internal/account"

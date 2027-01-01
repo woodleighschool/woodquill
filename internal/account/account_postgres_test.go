@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/alexedwards/scs/v2"
-	"github.com/woodleighschool/goodies/auth/v2/authn"
-	"github.com/woodleighschool/goodies/auth/v2/oidc"
+	"github.com/woodleighschool/goodies/auth/v3/authn"
+	"github.com/woodleighschool/goodies/auth/v3/oidc"
 
 	"github.com/woodleighschool/woodquill/internal/fault"
 	"github.com/woodleighschool/woodquill/internal/testutil/testdb"

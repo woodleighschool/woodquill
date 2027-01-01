@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/alexedwards/scs/v2"
-	"github.com/woodleighschool/goodies/auth/v2/oidc"
+	"github.com/woodleighschool/goodies/auth/v3/oidc"
 )
 
 func TestSignInFailureLogging(t *testing.T) {

@@ -17,7 +17,7 @@ import (
 	"github.com/alexedwards/scs/v2"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/spf13/cobra"
-	authoidc "github.com/woodleighschool/goodies/auth/v2/oidc"
+	authoidc "github.com/woodleighschool/goodies/auth/v3/oidc"
 	"github.com/woodleighschool/goodies/bloby"
 	blobstore "github.com/woodleighschool/goodies/bloby/pgxstore"
 	"github.com/woodleighschool/goodies/logging"

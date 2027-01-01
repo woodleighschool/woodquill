@@ -11,7 +11,7 @@ import (
 	"github.com/alexedwards/scs/v2"
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/woodleighschool/goodies/auth/v2/oidc"
+	"github.com/woodleighschool/goodies/auth/v3/oidc"
 	"github.com/woodleighschool/goodies/logging"
 
 	"github.com/woodleighschool/woodquill/internal/api"
